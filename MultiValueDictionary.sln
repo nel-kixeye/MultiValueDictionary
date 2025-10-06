@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36212.18 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiValueDictionary", "MultiValueDictionary\MultiValueDictionary.csproj", "{19728127-5F33-492A-B0F1-F31BBE1DFAFA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiValueDictionaryTest", "MultiValueDictionaryTest\MultiValueDictionaryTest.csproj", "{C60A5A74-F83D-4058-9156-DEEEEC81272F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{19728127-5F33-492A-B0F1-F31BBE1DFAFA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{19728127-5F33-492A-B0F1-F31BBE1DFAFA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{19728127-5F33-492A-B0F1-F31BBE1DFAFA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{19728127-5F33-492A-B0F1-F31BBE1DFAFA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C60A5A74-F83D-4058-9156-DEEEEC81272F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C60A5A74-F83D-4058-9156-DEEEEC81272F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C60A5A74-F83D-4058-9156-DEEEEC81272F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C60A5A74-F83D-4058-9156-DEEEEC81272F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F7FBFD1C-3028-4443-B43E-7A41F64EA42C}
+	EndGlobalSection
+EndGlobal
