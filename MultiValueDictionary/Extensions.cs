@@ -1,6 +1,17 @@
 ﻿namespace MultiValueDictionary;
+/// <summary>
+/// Provides extension methods for <see cref="IMultiValueDictionary{K, V}"/> to perform set operations.
+/// </summary>
 public static class Extensions
 {
+    /// <summary>
+    /// Adds all key-value pairs from another <see cref="IMultiValueDictionary{K, V}"/> to the current dictionary.
+    /// </summary>
+    /// <typeparam name="K">The type of keys in the dictionary.</typeparam>
+    /// <typeparam name="V">The type of values in the dictionary.</typeparam>
+    /// <param name="multiValueDictionary">The target dictionary to add values to.</param>
+    /// <param name="other">The source dictionary whose values will be added.</param>
+    /// <exception cref="ArgumentNullException">Thrown if <paramref name="multiValueDictionary"/> or <paramref name="other"/> is null.</exception>
     public static void UnionWith<K, V>(this IMultiValueDictionary<K, V> multiValueDictionary, IMultiValueDictionary<K, V> other)
     {
         if (multiValueDictionary == null) throw new ArgumentNullException(nameof(multiValueDictionary));
@@ -8,13 +19,21 @@ public static class Extensions
 
         foreach (var key in other.Keys)
         {
-            foreach (var value in other.Get(key)) // Fixed: Use Get method instead of indexing
+            foreach (var value in other.Get(key))
             {
                 multiValueDictionary.Add(key, value);
             }
         }
     }
 
+    /// <summary>
+    /// Modifies the current dictionary to contain only the key-value pairs that are also present in another dictionary.
+    /// </summary>
+    /// <typeparam name="K">The type of keys in the dictionary.</typeparam>
+    /// <typeparam name="V">The type of values in the dictionary.</typeparam>
+    /// <param name="multiValueDictionary">The target dictionary to intersect.</param>
+    /// <param name="other">The dictionary to intersect with.</param>
+    /// <exception cref="ArgumentNullException">Thrown if <paramref name="multiValueDictionary"/> or <paramref name="other"/> is null.</exception>
     public static void IntersectWith<K, V>(this IMultiValueDictionary<K, V> multiValueDictionary, IMultiValueDictionary<K, V> other)
     {
         if (multiValueDictionary == null) throw new ArgumentNullException(nameof(multiValueDictionary));
@@ -30,9 +49,9 @@ public static class Extensions
             }
 
             var valuesToRemove = new List<V>();
-            foreach (var value in multiValueDictionary.Get(key)) // Fixed: Use Get method instead of indexing
+            foreach (var value in multiValueDictionary.Get(key))
             {
-                if (!other.Get(key).Contains(value)) // Fixed: Use Get method instead of indexing
+                if (!other.Get(key).Contains(value))
                 {
                     valuesToRemove.Add(value);
                 }
@@ -48,6 +67,14 @@ public static class Extensions
         }
     }
 
+    /// <summary>
+    /// Removes all key-value pairs from the current dictionary that are present in another dictionary.
+    /// </summary>
+    /// <typeparam name="K">The type of keys in the dictionary.</typeparam>
+    /// <typeparam name="V">The type of values in the dictionary.</typeparam>
+    /// <param name="multiValueDictionary">The target dictionary to remove values from.</param>
+    /// <param name="other">The dictionary whose values will be removed from the target.</param>
+    /// <exception cref="ArgumentNullException">Thrown if <paramref name="multiValueDictionary"/> or <paramref name="other"/> is null.</exception>
     public static void ExceptWith<K, V>(this IMultiValueDictionary<K, V> multiValueDictionary, IMultiValueDictionary<K, V> other)
     {
         if (multiValueDictionary == null) throw new ArgumentNullException(nameof(multiValueDictionary));
@@ -57,13 +84,21 @@ public static class Extensions
         {
             if (!multiValueDictionary.Contains(key)) continue;
 
-            foreach (var value in other.Get(key)) // Fixed: Use Get method instead of indexing
+            foreach (var value in other.Get(key))
             {
                 multiValueDictionary.Remove(key, value);
             }
         }
     }
 
+    /// <summary>
+    /// Modifies the current dictionary to contain only the key-value pairs that are present in either the current or the other dictionary, but not both.
+    /// </summary>
+    /// <typeparam name="K">The type of keys in the dictionary.</typeparam>
+    /// <typeparam name="V">The type of values in the dictionary.</typeparam>
+    /// <param name="multiValueDictionary">The target dictionary to apply the symmetric except operation to.</param>
+    /// <param name="other">The dictionary to compare with.</param>
+    /// <exception cref="ArgumentNullException">Thrown if <paramref name="multiValueDictionary"/> or <paramref name="other"/> is null.</exception>
     public static void SymmetricExceptWith<K, V>(this IMultiValueDictionary<K, V> multiValueDictionary, IMultiValueDictionary<K, V> other)
     {
         if (multiValueDictionary == null) throw new ArgumentNullException(nameof(multiValueDictionary));
@@ -75,8 +110,8 @@ public static class Extensions
 
         foreach (var key in allKeys)
         {
-            var values1 = multiValueDictionary.Contains(key) ? new HashSet<V>(multiValueDictionary.Get(key)) : new HashSet<V>(); // Fixed: Use Get method instead of indexing
-            var values2 = other.Contains(key) ? new HashSet<V>(other.Get(key)) : new HashSet<V>(); // Fixed: Use Get method instead of indexing
+            var values1 = multiValueDictionary.Contains(key) ? new HashSet<V>(multiValueDictionary.Get(key)) : new HashSet<V>();
+            var values2 = other.Contains(key) ? new HashSet<V>(other.Get(key)) : new HashSet<V>();
 
             var toRemove = new HashSet<V>(values1);
             toRemove.IntersectWith(values2);
